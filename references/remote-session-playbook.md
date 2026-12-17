@@ -76,6 +76,8 @@ The patcher's assertions prove only that the intended text changed. Also run the
 
 If the environment cannot run a check, say exactly which check was skipped.
 
+Screenshots, OCR text, terminal transcripts, bootstrap payloads, and backups may contain sensitive data. Keep them in a temporary location, restrict access, and remove them when the task is complete.
+
 ## 7. Failure recovery
 
 - **Wrong window:** stop typing, foreground the correct window, and re-calibrate.

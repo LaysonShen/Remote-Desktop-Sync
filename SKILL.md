@@ -22,6 +22,9 @@ The remote desktop is a transport, not the source of truth. Keep the reviewed lo
 - Back up the remote file and record hashes before writing.
 - Stop if the foreground window, path, shell, file hash, anchor count, or post-change assertions do not match expectations.
 - Clean up temporary scripts and screenshots unless the user asked to keep them.
+- Use the skill only for an authorized, visible, interactive session. Do not conceal automation, bypass consent, access unrelated windows, or establish persistence.
+- Base64 and `-EncodedCommand` are transport encodings, not encryption. Never put secrets in typed commands, bootstrap payloads, terminal history, screenshots, logs, patch specs, or backups.
+- Treat screenshots and OCR output as potentially sensitive. Save them in a temporary location and remove them when the task ends.
 
 ## Workflow
 

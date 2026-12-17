@@ -1,5 +1,7 @@
 # Transport and Encoding
 
+Typed input can be retained in shell history, screenshots can capture unrelated data, and base64 is encoding rather than encryption. Keep the session visible and authorized, avoid secrets, and verify the target before entering commands.
+
 ## Typed input
 
 The remote desktop may accept only keyboard and mouse events. Use Unicode text injection for literal characters and explicit virtual keys for Enter, Escape, arrows, and chords.
