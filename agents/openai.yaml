@@ -1,0 +1,7 @@
+interface:
+  display_name: "Remote Desktop Sync"
+  short_description: "Apply code changes through a GUI remote desktop"
+  brand_color: "#0F766E"
+  default_prompt: "Use $remote-desktop-sync to apply and verify these reviewed changes on the remote desktop."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+.remote-desktop-sync-backups/
+*.bak
+*.log
+remote-capture-*.png
