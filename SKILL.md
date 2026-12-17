@@ -21,6 +21,7 @@ The remote desktop is a transport, not the source of truth. Keep the reviewed lo
 - Preserve the target file's encoding, BOM policy, and line endings. Legacy source trees commonly mix GB2312/GBK, UTF-8, CRLF, and LF.
 - Back up the remote file and record hashes before writing.
 - Stop if the foreground window, path, shell, file hash, anchor count, or post-change assertions do not match expectations.
+- Treat an unterminated quote or a continuation prompt as a stop condition. Clear the line and retype from a known boundary instead of pressing Enter repeatedly.
 - Clean up temporary scripts and screenshots unless the user asked to keep them.
 - Use the skill only for an authorized, visible, interactive session. Do not conceal automation, bypass consent, access unrelated windows, or establish persistence.
 - Base64 and `-EncodedCommand` are transport encodings, not encryption. Never put secrets in typed commands, bootstrap payloads, terminal history, screenshots, logs, patch specs, or backups.
@@ -42,6 +43,8 @@ Remote and local clipboards often look available but silently diverge. Do not de
 
 Type text in short chunks, wait between chunks, and verify terminal echo or the resulting file hash. Use Unicode `SendInput` for literal text rather than key-name emulation. Use `-EncodedCommand` or a base64 chunk bootstrap when quoting, Unicode, or shell escaping would make a long command fragile.
 
+Before typing a PowerShell command with quotes, here-strings, or nested escapes, validate it locally with `scripts/Test-RemoteCommand.ps1`. If the remote terminal shows a continuation prompt, press `Ctrl+C` or `Esc`, clear the line, confirm a clean prompt, and retype the command as a shorter unit. Never press Enter repeatedly hoping to close an open quote.
+
 ## Verification gates
 
 A remote sync is complete only when all applicable gates pass:
@@ -61,5 +64,6 @@ A remote sync is complete only when all applicable gates pass:
 - `scripts/RemoteUi.ps1` - Windows input, window discovery, and screenshot helpers.
 - `scripts/Invoke-AnchoredPatch.ps1` - fail-closed anchor patcher with backup and assertions.
 - `scripts/New-RemoteBootstrap.ps1` - generate typed base64 bootstrap lines or an encoded command.
+- `scripts/Test-RemoteCommand.ps1` - parse a PowerShell command locally and report quote or syntax errors before it is typed.
 - `scripts/Capture-Ocr.ps1` - screenshot and Windows OCR helper.
 - `assets/patch-spec.example.json` - minimal patch specification.

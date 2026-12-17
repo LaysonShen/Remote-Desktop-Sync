@@ -27,6 +27,27 @@ Shift        0x10
 Alt          0x12
 ```
 
+## Quote integrity
+
+Unbalanced quotes are a recovery problem, not a reason to keep pressing Enter.
+
+- Validate PowerShell text locally with `Test-RemoteCommand.ps1` before typing it.
+- Prefer a single quoting style and avoid nested quotes in one line.
+- For paths, prefer `-LiteralPath` with one pair of single quotes.
+- Type the opening and closing delimiter as part of one deliberate line; do not leave a quote open across a long pause.
+- If the prompt changes to `>>` or another continuation prompt, press `Ctrl+C` or `Esc`, clear the line, verify the normal prompt returned, and retype a shorter command.
+- Never try to close an accidental quote by pressing Enter repeatedly.
+- For here-strings, the closing marker must be at the start of its own line with no indentation.
+- If quoting becomes nested or long, stop editing it by hand: use `-EncodedCommand`, a base64 bootstrap, or write the script in an editor and run it by path after verifying its hash.
+
+Useful recovery keys in Windows terminals:
+
+```text
+Ctrl+C   cancel the current input / continuation
+Esc      clear the current PSReadLine input where supported
+Ctrl+U   delete from the cursor to the start of the line
+```
+
 ## Short direct command
 
 Use this when the command has no fragile quoting and fits on one visible line:

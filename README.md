@@ -17,6 +17,7 @@ Remote-Desktop-Sync/
 |   |-- RemoteUi.ps1
 |   |-- Invoke-AnchoredPatch.ps1
 |   |-- New-RemoteBootstrap.ps1
+|   |-- Test-RemoteCommand.ps1
 |   `-- Capture-Ocr.ps1
 |-- references/
 |   |-- remote-session-playbook.md
@@ -45,6 +46,12 @@ Base64 and `-EncodedCommand` are transport encodings, not encryption. Screenshot
 3. Copy the guarded patch script to the remote side through typed terminal commands.
 4. Run it in dry-run mode, then apply mode.
 5. Verify the remote hash, assertions, build, and UI state.
+
+For commands containing quotes or nested PowerShell syntax, validate locally first:
+
+```powershell
+.\scripts\Test-RemoteCommand.ps1 -Text "Get-Item -LiteralPath 'C:\Temp'"
+```
 
 ## License
 
